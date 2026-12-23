@@ -42,7 +42,7 @@ export const content = {
     {
       "id": "1",
       "question": "Com o quê esse website é feito?",
-      "answer": "Esse website foi feito usando Next.js, TypeScript, e React com módulos SCSS."
+      "answer": "Este portfólio foi desenvolvido com React e Vite, usando JavaScript/JSX e CSS."
     },
     {
       "id": "2",
