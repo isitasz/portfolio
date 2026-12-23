@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.vercel/
+preview*.html
+public/preview/
+.DS_Store
+*.log
+.agents/
+.aws/
+.codex/
