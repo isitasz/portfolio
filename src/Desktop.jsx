@@ -94,6 +94,7 @@ function Welcome() {
 }
 var g = DesktopContext,
   profileStyles = styles[54973];
+const resumePath = "/curriculo-isabella-camillo.pdf";
 function About() {
   let [a, d] = React.useState([]),
     e = (a, b) => {
@@ -413,6 +414,24 @@ function About() {
             </div>
           </div>
         </div>
+      </div>
+      <div style={{ textAlign: "center", padding: "16px 8px 8px" }}>
+        <a
+          href={resumePath}
+          download="Curriculo-Isabella-Camillo.pdf"
+          style={{
+            display: "inline-block",
+            padding: "7px 11px",
+            border: "1px solid #b99bd2",
+            borderRadius: "3px",
+            background: "#f8f2ff",
+            color: "#6e3997",
+            fontWeight: 600,
+            textDecoration: "none",
+          }}
+        >
+          {"Baixar meu currículo formal"}
+        </a>
       </div>
     </div>
   );
@@ -2302,7 +2321,7 @@ function StartMenu({ onShutdownClick: a }) {
               alt=""
               className={startMenuStyles.itemIcon}
             />
-            <span>{"Fale comigo"}</span>
+            <span>{"Contact me"}</span>
           </div>
           <div className={startMenuStyles.separator} />
           <div className={startMenuStyles.allPrograms}>
@@ -2786,9 +2805,13 @@ const _exportDesktop = function () {
             </div>
           </div>
           <div className={windowStyles.content}>
-            <p>{"Thanks for visiting my Windows XP website!"}</p>
-            <br />
-            <p>{"This is just a demo shutdown dialog."}</p>
+            <p>
+              {"Obrigada por visitar meu portfólio!"}
+              <br />
+              {"Esse botão não funciona rs."}
+              <br />
+              {'Mas te deixei meu currículo como "tchauzinho".'}
+            </p>
             <br />
             <div className={desktopStyles.shutdownActions}>
               <button type="button" onClick={() => g(!1)}>
@@ -2798,7 +2821,17 @@ const _exportDesktop = function () {
           </div>
         </div>
       )}
-      <StartMenu onShutdownClick={() => g(!0)} />
+      <StartMenu
+        onShutdownClick={() => {
+          g(!0);
+          const link = document.createElement("a");
+          link.href = resumePath;
+          link.download = "Curriculo-Isabella-Camillo.pdf";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }}
+      />
       <Taskbar />
     </div>
   );
